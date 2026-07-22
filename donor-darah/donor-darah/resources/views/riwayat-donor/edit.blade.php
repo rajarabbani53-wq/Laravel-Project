@@ -2,137 +2,159 @@
 
 @section('content')
 
-<div class="container mt-5">
+<div class="max-w-3xl mx-auto py-8 px-6">
 
-    <div class="card shadow">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
 
-        <div class="card-header bg-danger text-white">
+        <h1 class="text-3xl font-bold mb-6">
+            Edit Riwayat Donor
+        </h1>
 
-            <h3>Tambah Riwayat Donor</h3>
+        @if ($errors->any())
 
-        </div>
+            <div class="bg-red-100 border border-red-300 text-red-700 rounded-xl p-4 mb-5">
 
-        <div class="card-body">
+                <ul class="list-disc ml-5">
 
-            @if ($errors->any())
+                    @foreach ($errors->all() as $error)
 
-                <div class="alert alert-danger">
+                        <li>{{ $error }}</li>
 
-                    <ul class="mb-0">
+                    @endforeach
 
-                        @foreach ($errors->all() as $error)
+                </ul>
 
-                            <li>{{ $error }}</li>
+            </div>
 
-                        @endforeach
+        @endif
 
-                    </ul>
+        <form action="{{ route('riwayat-donor.update', $riwayat->id) }}" method="POST">
 
-                </div>
+            @csrf
+            @method('PUT')
 
-            @endif
+            <div class="mb-5">
 
-            <form action="{{ route('riwayat-donor.store') }}" method="POST">
+                <label class="block font-semibold mb-2">
+                    Nama Donor
+                </label>
 
-                @csrf
+                <select
+                    name="donor_id"
+                    class="w-full border rounded-xl px-4 py-3"
+                    required>
 
-                <div class="mb-3">
+                    @foreach(\App\Models\Donor::all() as $donor)
 
-                    <label class="form-label">Nama Donor</label>
+                        <option value="{{ $donor->id }}"
+                            {{ old('donor_id', $riwayat->donor_id) == $donor->id ? 'selected' : '' }}>
+                            {{ $donor->nama }} ({{ $donor->nik }})
+                        </option>
 
-                    <select name="blood_type"required>
-                        
-                    <select name="rhesus"required>
+                    @endforeach
 
-                        <option value="">-- Pilih Donor --</option>
+                </select>
 
-                        @foreach($donors as $donor)
+            </div>
 
-                            <option value="{{ $donor->id }}"
-                                {{ old('donor_id') == $donor->id ? 'selected' : '' }}>
+            <div class="mb-5">
 
-                                {{ $donor->nama }}
-                                ({{ $donor->golongan_darah }}{{ $donor->rhesus }})
+                <label class="block font-semibold mb-2">
+                    Tanggal Donor
+                </label>
 
-                            </option>
+                <input
+                    type="date"
+                    name="tanggal_donor"
+                    value="{{ old('tanggal_donor', $riwayat->tanggal_donor) }}"
+                    class="w-full border rounded-xl px-4 py-3"
+                    required>
 
-                        @endforeach
+            </div>
 
-                    </select>
+            <div class="mb-5">
 
-                </div>
+                <label class="block font-semibold mb-2">
+                    Lokasi
+                </label>
 
-                <div class="mb-3">
+                <input
+                    type="text"
+                    name="lokasi"
+                    value="{{ old('lokasi', $riwayat->lokasi) }}"
+                    class="w-full border rounded-xl px-4 py-3"
+                    placeholder="Contoh: PMI Kota Tangerang"
+                    required>
 
-                    <label class="form-label">Tanggal Donor</label>
+            </div>
 
-                    <input
-                        type="date"
-                        name="tanggal_donor"
-                        class="form-control"
-                        value="{{ old('tanggal_donor') }}"
-                        required>
+            <div class="mb-5">
 
-                </div>
+                <label class="block font-semibold mb-2">
+                    Berat Badan (kg)
+                </label>
 
-                <div class="mb-3">
+                <input
+                    type="number"
+                    name="berat_badan"
+                    value="{{ old('berat_badan', $riwayat->berat_badan) }}"
+                    min="1"
+                    class="w-full border rounded-xl px-4 py-3">
 
-                    <label class="form-label">Lokasi Donor</label>
+            </div>
 
-                    <input
-                        type="text"
-                        name="lokasi"
-                        class="form-control"
-                        value="{{ old('lokasi') }}"
-                        required>
+            <div class="mb-5">
 
-                </div>
+                <label class="block font-semibold mb-2">
+                    Tekanan Darah
+                </label>
 
-                <div class="mb-3">
+                <input
+                    type="text"
+                    name="tekanan_darah"
+                    value="{{ old('tekanan_darah', $riwayat->tekanan_darah) }}"
+                    class="w-full border rounded-xl px-4 py-3"
+                    placeholder="Contoh: 120/80">
 
-                    <label class="form-label">Jumlah Darah (ml)</label>
+            </div>
 
-                    <input
-                        type="number"
-                        name="jumlah_darah"
-                        class="form-control"
-                        value="{{ old('jumlah_darah') }}"
-                        min="100"
-                        max="500"
-                        required>
+            <div class="mb-6">
 
-                </div>
+                <label class="block font-semibold mb-2">
+                    Keterangan
+                </label>
 
-                <div class="mb-3">
+                <textarea
+                    name="keterangan"
+                    rows="3"
+                    class="w-full border rounded-xl px-4 py-3">{{ old('keterangan', $riwayat->keterangan) }}</textarea>
 
-                    <label class="form-label">Keterangan</label>
+            </div>
 
-                    <textarea
-                        name="keterangan"
-                        rows="4"
-                        class="form-control">{{ old('keterangan') }}</textarea>
+            <div class="flex gap-3">
 
-                </div>
+                <button
+                    type="submit"
+                    class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl">
 
-                <button class="btn btn-danger">
-
-                    Simpan
+                    Update
 
                 </button>
 
                 <a href="{{ route('riwayat-donor.index') }}"
-                   class="btn btn-secondary">
+                   class="bg-gray-300 hover:bg-gray-400 px-6 py-3 rounded-xl">
 
-                    Kembali
+                    Batal
 
                 </a>
 
-            </form>
+            </div>
 
-        </div>
+        </form>
 
     </div>
 
 </div>
 
 @endsection
+

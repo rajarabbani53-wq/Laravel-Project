@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Tabel 1 dan Tabel 2 Sejajar</title>
+</head>
+<body bgcolor="white">
+
+<center>
+  <!-- Gunakan tabel luar untuk menata dua tabel sejajar -->
+  <table border="0" cellspacing="40">
+    <tr>
+      <!-- Kolom pertama: Tabel 1 -->
+      <td valign="top">
+        <table border="1" cellspacing="0" cellpadding="10">
+          <caption><b>Tabel 1</b></caption>
+          <tr>
+            <th>judul kolom 1</th>
+            <th>judul kolom 2</th>
+            <th>judul kolom 3</th>
+          </tr>
+          <tr>
+            <td bgcolor="lightgreen">baris 1 kolom 1</td>
+            <td colspan="2">gabungan kolom 2 dan 3 di baris 1</td>
+          </tr>
+          <tr>
+            <td rowspan="2" bgcolor="salmon">gabungan kolom 1 dan 2 di baris 2</td>
+            <td bgcolor="lightgreen">baris 3 kolom 2</td>
+            <td rowspan="2" bgcolor="salmon">gabungan baris 2 dan 3 di kolom 3</td>
+          </tr>
+          <tr>
+            <td bgcolor="lightgreen">baris 3 kolom 1</td>
+          </tr>
+        </table>
+      </td>
+
+      <!-- Kolom kedua: Tabel 2 -->
+      <td valign="top">
+        <table border="1" cellspacing="0" cellpadding="10">
+          <caption><b>Tabel 2</b></caption>
+          <tr>
+            <th colspan="2">Produk Unggulan</th>
+          </tr>
+          <tr>
+            <td rowspan="4" align="center">
+              <img src="https://cdn-icons-png.flaticon.com/512/1170/1170576.png" width="80">
+            </td>
+            <td><b>Nama Benih Kode</b></td>
+          </tr>
+          <tr>
+            <td><b>Harga:</b> Rp 192.000</td>
+          </tr>
+          <tr>
+            <td><b>Fitur:</b></td>
+          </tr>
+          <tr>
+            <td>
+              <ul>
+                <li>Dilengkapi Dokumentasi</li>
+                <li>Ukuran: 31MB</li>
+                <li>Masa Tanam: 0 Bulan</li>
+                <li>Lisensi: MIT</li>
+              </ul>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</center>
+
+</body>
+</html>

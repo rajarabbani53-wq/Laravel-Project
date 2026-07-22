@@ -21,3 +21,9 @@
 - [x] 14. **Fixed `StokDarahController@store` and `update`** — Validation uses `location` not `lokasi`
 - [ ] 15. **Run `php artisan migrate:fresh --seed` and `npm run build`** to verify
 
+## 🆕 Additional Fixes (Post-Review)
+- [x] 16. **Added `registerDonor()` method in `DonorController`** — For dashboard jadwal donor form submission
+- [x] 17. **Created `riwayat-donor/show.blade.php`** — Detail view for RiwayatDonor
+- [x] 18. **Created `riwayat-donor/edit.blade.php`** — Edit form for RiwayatDonor with donor select dropdown
+- [x] 19. **Fixed `jumlah_darah` inconsistency** — Removed redundant "ml" suffix from index view, added `getJumlahDarahMlAttribute()` for alternative accessor
+

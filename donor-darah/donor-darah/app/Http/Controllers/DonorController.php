@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donor;
+use App\Models\RiwayatDonor;
 use Illuminate\Http\Request;
 
 class DonorController extends Controller
@@ -322,6 +323,51 @@ return redirect()
 
 
 
+
+    /**
+     * Register jadwal donor dari dashboard
+     */
+    public function registerDonor(Request $request)
+    {
+        $request->validate([
+            'donation_date' => 'required|date|after_or_equal:today',
+            'location' => 'required|string|max:255',
+        ]);
+
+        $user = auth()->user();
+
+        // Cari atau buat data donor untuk user ini
+        $donor = Donor::firstOrCreate(
+            ['user_id' => $user->id],
+            [
+                'nama' => $user->name,
+                'nik' => 'NIK-' . $user->id,
+                'jenis_kelamin' => 'L',
+                'golongan_darah' => $user->blood_type ?? 'O',
+                'rhesus' => $user->rhesus ?? '+',
+                'tanggal_lahir' => now()->subYears(20),
+                'no_hp' => $user->phone_number ?? '081234567890',
+                'alamat' => $user->location ?? '-',
+            ]
+        );
+
+        // Simpan riwayat donor
+        RiwayatDonor::create([
+            'user_id' => $user->id,
+            'donor_id' => $donor->id,
+            'tanggal_donor' => $request->donation_date,
+            'lokasi' => $request->location,
+        ]);
+
+        // Update last_donation_date user
+        $user->update([
+            'last_donation_date' => $request->donation_date,
+        ]);
+
+        return redirect()
+            ->route('dashboard')
+            ->with('success', 'Jadwal donor berhasil didaftarkan.');
+    }
 
     /**
      * Hapus donor

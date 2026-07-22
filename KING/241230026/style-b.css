@@ -1,0 +1,21 @@
+/*universar selector */
+*{
+    color: brown;
+    font-size: 45px;
+    font-family: 'Times New Roman', Times, serif;
+}
+/*tag selector */
+div{
+    color: rgb(0, 0, 0);
+}
+.pink{
+    background-color: pink;
+    color: black;
+
+}
+.text-merah{
+    color: blue;
+}
+.bgtext{
+    background-color: pink;
+}

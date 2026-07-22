@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kalkulator Aritmatika</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#0f172a}
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(180deg,#eef2ff,#ffffff);margin:0}
+    .calc{width:360px;max-width:90vw;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.12);padding:18px}
+    .display{height:64px;background:#0b1220;color:#fff;border-radius:8px;padding:10px 12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+    .history{font-size:13px;opacity:0.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .output{font-size:22px;font-weight:700}
+    .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+    button{height:54px;border:0;border-radius:8px;font-size:18px;font-weight:600;cursor:pointer}
+    .btn-num{background:#f8fafc}
+    .btn-op{background:#eef2ff}
+    .btn-eq{background:#0b1220;color:#fff;grid-column:span 2}
+    .btn-clear{background:#ffd6d6}
+    .small{font-size:14px}
+    @media (max-width:420px){.display{height:56px}.output{font-size:20px}}
+  </style>
+</head>
+<body>
+  <main class="calc" role="application" aria-label="Kalkulator aritmatika sederhana">
+    <div class="display" id="display">
+      <div class="history" id="history">&nbsp;</div>
+      <div class="output" id="output">0</div>
+    </div>
+
+    <div class="keys">
+      <button class="btn-clear small" id="clear">C</button>
+      <button class="btn-op small" id="back">⌫</button>
+      <button class="btn-op small" data-op="%">%</button>
+      <button class="btn-op" data-op="/">÷</button>
+
+      <button class="btn-num" data-num="7">7</button>
+      <button class="btn-num" data-num="8">8</button>
+      <button class="btn-num" data-num="9">9</button>
+      <button class="btn-op" data-op="*">×</button>
+
+      <button class="btn-num" data-num="4">4</button>
+      <button class="btn-num" data-num="5">5</button>
+      <button class="btn-num" data-num="6">6</button>
+      <button class="btn-op" data-op="-">−</button>
+
+      <button class="btn-num" data-num="1">1</button>
+      <button class="btn-num" data-num="2">2</button>
+      <button class="btn-num" data-num="3">3</button>
+      <button class="btn-op" data-op="+">+</button>
+
+      <button class="btn-num" data-num="0">0</button>
+      <button class="btn-num" data-num=",">,</button>
+      <button class="btn-op" id="neg">±</button>
+      <button class="btn-eq" id="equals">=</button>
+    </div>
+  </main>
+
+  <script>
+    // Kalkulator sederhana: mendukung + - * / % , desimal, backspace, clear, +/- dan keyboard
+    (function(){
+      const outputEl = document.getElementById('output');
+      const historyEl = document.getElementById('history');
+      let current = '0';
+      let expr = '';
+
+      function update(){
+        outputEl.textContent = current;
+        historyEl.textContent = expr || '\u00A0';
+      }
+
+      function appendDigit(d){
+        if(current === '0' && d !== ',') current = d;
+        else if(d === ',' && current.includes(',')) return;
+        else current += d;
+        update();
+      }
+
+      function applyOp(op){
+        // convert display comma to dot for JS eval
+        const val = current.replace(',','.');
+        expr += (expr && /[0-9.\)]$/.test(expr)) ? op : (expr ? expr.slice(0,-1)+op : '');
+        // if expr empty and op is minus, allow negative
+        if(!expr && op === '-') { current = '0'; expr = '-'; update(); return; }
+        expr += val;
+        current = '0';
+        update();
+      }
+
+      function clearAll(){ current='0'; expr=''; update(); }
+      function backspace(){ if(current.length>1) current = current.slice(0,-1); else current='0'; update(); }
+      function toggleNeg(){ if(current==='0') return; current = current.startsWith('-') ? current.slice(1) : '-' + current; update(); }
+
+      function evaluate(){
+        try{
+          // build full expression with dot decimal and JS operators
+          const full = (expr + current.replace(',','.')).replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/');
+          // sanitize: allow only numbers, operators and dots
+          if(!/^[0-9+\-*/().%\s]+$/.test(full)) throw new Error('Invalid');
+          // handle percentage: convert 'a%b' or standalone '%' after number
+          const sanitized = full.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+          const result = Function('return ' + sanitized)();
+          current = String(Number.isFinite(result) ? (Math.round(result*1e12)/1e12) : 'Error');
+          expr = '';
+          update();
+        }catch(e){ current = 'Error'; expr=''; update(); }
+      }
+
+      // button events
+      document.querySelectorAll('[data-num]').forEach(b=>b.addEventListener('click',()=>appendDigit(b.dataset.num)));
+      document.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{
+        const op = b.dataset.op;
+        // translate visible ops to JS ops
+        const jsOp = op==='%' ? '%' : (op==='×' || op==='' ? '' : (op==='÷' || op==='/' ? '/' : op));
+        // if percent, append as percent to current number
+        if(op==='%'){ current = (parseFloat(current.replace(',','.'))/100).toString().replace('.',','); update(); return; }
+        // normal operator
+        // move current into expr
+        expr += current.replace(',','.');
+        expr += jsOp;
+        current = '0';
+        update();
+      }));
+
+      document.getElementById('clear').addEventListener('click',clearAll);
+      document.getElementById('back').addEventListener('click',backspace);
+      document.getElementById('neg').addEventListener('click',toggleNeg);
+      document.getElementById('equals').addEventListener('click',evaluate);
+
+      // keyboard support
+      window.addEventListener('keydown', e=>{
+        if(e.key >= '0' && e.key <= '9') appendDigit(e.key);
+        else if(e.key === '.') appendDigit(',');
+        else if(e.key === ',') appendDigit(',');
+        else if(e.key === 'Enter' || e.key === '=') { e.preventDefault(); evaluate(); }
+        else if(e.key === 'Backspace') backspace();
+        else if(e.key === 'Escape') clearAll();
+        else if(['+','-','*','/','%'].includes(e.key)){
+          // simulate operator button
+          document.querySelectorAll('[data-op]').forEach(b=>{ if(b.dataset.op===e.key) b.click(); });
+        }
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

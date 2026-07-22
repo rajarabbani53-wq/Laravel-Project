@@ -65,7 +65,7 @@
 
                                 <td class="px-5 py-4">{{ $riwayat->lokasi }}</td>
 
-                                <td class="px-5 py-4">{{ $riwayat->jumlah_darah }} ml</td>
+                                <td class="px-5 py-4">{{ $riwayat->jumlah_darah }}</td>
 
                                 <td class="px-5 py-4">
 
