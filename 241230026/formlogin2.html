@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Login</title>
+</head>
+<body>
+
+<h2>Form Login</h2>
+
+Username:<br>
+<input type="text" id="user"><br><br>
+
+Password:<br>
+<input type="password" id="pass"><br><br>
+
+<button onclick="login()">Login</button>
+
+<h3>Hasil Return:</h3>
+<p id="hasil"></p>
+
+<script>
+    function login() {
+        let u = document.getElementById("user").value;
+        let p = document.getElementById("pass").value;
+
+        if (u === "admin" && p === "admin") {
+            document.getElementById("hasil").innerText = "Login berhasil";
+        } else {
+            document.getElementById("hasil").innerText = "Login gagal";
+        }
+    }
+</script>
+
+</body>
+</html>

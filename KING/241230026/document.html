@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Input</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 250px;
+            padding: 5px;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 8px 12px;
+        }
+        #output {
+            margin-top: 30px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Form Input</h2>
+
+<form id="myForm">
+    <label>Nim:</label>
+    <input type="text" id="nim" required>
+
+    <label>Mata Kuliah:</label>
+    <select id="matkul">
+        <option>Dasar Pemrograman Web</option>
+        <option>Pemrograman Mobile</option>
+        <option>Pemrograman Basis Data</option>
+    </select>
+
+    <label>Ruangan:</label>
+    <input type="text" id="ruangan">
+
+    <label>Tanggal:</label>
+    <input type="date" id="tanggal">
+
+    <label>Dosen:</label>
+    <input type="text" id="dosen">
+
+    <br><br>
+    <button type="button" onclick="kirim()">KIRIM</button>
+    <button type="reset">RESET</button>
+</form>
+
+<div id="output">
+    <h3>HASIL INPUT:</h3>
+    <p id="hasil"></p>
+</div>
+
+<script>
+function kirim() {
+    let nim = document.getElementById("nim").value;
+    let matkul = document.getElementById("matkul").value;
+    let ruangan = document.getElementById("ruangan").value;
+    let tanggal = document.getElementById("tanggal").value;
+    let dosen = document.getElementById("dosen").value;
+
+    document.getElementById("hasil").innerHTML = `
+        <strong>NIM:</strong> ${nim}<br>
+        <strong>Mata Kuliah:</strong> ${matkul}<br>
+        <strong>Ruangan:</strong> ${ruangan}<br>
+        <strong>Tanggal:</strong> ${tanggal}<br>
+        <strong>Dosen:</strong> ${dosen}
+    `;
+}
+</script>
+
+</body>
+</html>

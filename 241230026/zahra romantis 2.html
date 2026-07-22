@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Kamu ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+        text-align: center;
+        color: white;
+        font-size: 24px;
+        max-width: 600px;
+        padding: 20px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    .text {
+        opacity: 0;
+        animation: showText 1s forwards;
+        margin: 15px 0;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes showText {
+        to { opacity: 1; }
+    }
+
+    /* Bunga */
+    .flower {
+        position: absolute;
+        top: -50px;
+        font-size: 24px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="container"></div>
+
+<script>
+    const messages = [
+        "Hai sayangku 💕",
+        "Ajam cuma mau bilang...",
+        "Terima kasih sudah selalu ada buat ajam ya cintaa 🌹",
+        "Maaf kalau ajam selalu buat sayang kecewa / bikin sayang capek sama ajam😔",
+        "Ajam lagi belajar menjadi lebih baik...",
+        "Karena sayang sangat berarti buat ajam ❤️",
+        "Ajam sayang njaaa, hari ini, besok, dan seterusnya 💖"
+    ];
+
+    const container = document.getElementById("container");
+
+    messages.forEach((text, index) => {
+        const p = document.createElement("div");
+        p.className = "text";
+        p.style.animationDelay = `${index * 1.5}s`;
+        p.innerText = text;
+        container.appendChild(p);
+    });
+
+    // Animasi bunga jatuh
+    function createFlower() {
+        const flower = document.createElement("div");
+        flower.className = "flower";
+        flower.innerHTML = "🌸";
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+            flower.remove();
+        }, 8000);
+    }
+
+    setInterval(createFlower, 400);
+</script>
+
+</body>
+</html>

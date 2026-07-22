@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table</title>
+</head>
+<body bgcolor="White">
+
+    <!-- Navigasi -->
+    <p>
+        <a href="table.html">Home</a>
+        <a href="indeks.html">Halaman 1</a> | 
+        <a href="rowspan.html">Halaman 2</a> | 
+        <a href="colspan.html">Halaman 3</a>
+    </p>
+
+    <p style="font-size:18px;">Header Tabel Vertikal</p>
+
+    <!-- Tabel Laptop -->
+    <table border="1"  cellpadding="10" cellspacing="0">
+        <tr bgcolor="lightgreen">
+            <th>Model</th>
+            <th>Asus Vivobook</th>
+            <th>Asus ROG FLOW X13</th>
+        </tr>
+        <tr>
+            <td bgcolor="White"><b>Harga</b></td>
+            <td>Rp 7.000.000</td>
+            <td>Rp 17.000.000</td>
+        </tr>
+        <tr>
+            <td bgcolor="White"><b>Gambar</b></td>
+            <td><img src="3-7-e1678204949389.jpg" width="150"></td>
+            <td><img src="6494642cv1d.avif" width="150"></td>
+        </tr>
+    </table>
+
+    <br><br>
+    <!-- ROWSPAN -->
+    <p style="font-size:18px;">Demo Membentang Baris Menggunakan ROWSPAN</p>
+    <table border="1" cellpadding="1" cellspacing="1">
+        <tr>
+            <th>Merek</th>
+            <th>Seri / Model</th>
+        </tr>
+        <tr>
+            <td rowspan="4">TOSHIBA</td>
+            <td>Dual Core</td>
+        </tr>
+        <tr>
+            <td>Core 2-Duo</td>
+        </tr>
+        <tr>
+            <td>Forth Core</td>
+        </tr>
+        <tr>
+            <td>AMD</td>
+        </tr>
+    </table>
+
+    <br><br>
+    <!-- COLSPAN -->
+    <p style="font-size:18px;">Demo Membentang Baris Menggunakan Colspan</p>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Merek</th>
+            <th colspan="4">Seri / Model</th>
+        </tr>
+        <tr>
+            <td>TOSHIBA</td>
+            <td>Dual Core</td>
+            <td>Core 2-Duo</td>
+            <td>Forth Core</td>
+            <td>AMD</td>
+        </tr>
+    </table>
+
+</body>
+</html>

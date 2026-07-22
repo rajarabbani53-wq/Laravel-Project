@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Minta Maaf ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: pop 1s ease;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      animation: fadeIn 2s ease-in-out infinite alternate;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+    }
+
+    .heart {
+      font-size: 40px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+      .typing span {
+      opacity: 0;
+      animation: show 0.5s forwards;
+    }
+
+    @keyframes show {
+      to { opacity: 1; }
+    }
+
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-50px); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card typing" id="text">
+    <h1>Ajam Minta Maaf 😢</h1>
+    <p>Ajam sadar sikap dan perilaku ajam sekarang mulai kurang enak / bisa dibilang kurang ajar ke sayang dan ajam udah bikin sakit hati sayang.</p>
+    <p>Maafin ajam ya, ajam janji akan jadi lebih baik dan lebih menjaga sayang ya maafin ajam yaa cinta.</p>
+    <div class="heart">❤️</div>
+  </div>
+  <script>
+    // Efek teks muncul satu-satu
+    const text = document.getElementById('text');
+    const elements = text.querySelectorAll('h1, p');
+    let delay = 0;
+
+    elements.forEach(el => {
+      const letters = el.innerText.split('');
+      el.innerText = '';
+      letters.forEach(letter => {
+        const span = document.createElement('span');
+        span.innerText = letter === ' ' ? ' ' : letter;
+        span.style.animationDelay = `${delay}s`;
+        delay += 0.05;
+        el.appendChild(span);
+      });
+      delay += 0.5;
+    });
+
+    // Efek bunga jatuh
+    const flowers = ['🌸','🌹','🌺','💐'];
+    setInterval(() => {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 6000);
+    }, 300);
+  </script>
+</body>
+</html>
